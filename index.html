@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a10">
+  <meta name="description" content="骆韵如，AI 产品经理，专注 Agent / AIGC 应用。代表项目：幕间 AI 影像创作工作台、AI 产品中台、象序 AI 营销视频生成工具；覆盖多 Agent 编排、模型评测、RAG 与产品交付。">
+  <title>骆韵如 — AI 产品经理 · 作品与实践</title>
+  <style>
+    :root {
+      --paper: #090a10;
+      --ink: #eceef7;
+      --muted: #a0a4b7;
+      --line: #292d3d;
+      --accent: #b2b9ff;
+      --accent-soft: #141627;
+      --green-soft: #101f27;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --serif: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 108px; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); font-size: 16px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4, p, figure { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    button, a, summary { -webkit-tap-highlight-color: transparent; }
+    a, button, summary { touch-action: manipulation; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+    ::selection { background: #49477b; color: #eceef7; }
+    .wrap { width: min(1200px, calc(100% - 96px)); margin-inline: auto; }
+    .mono { font-family: var(--mono); font-size: 11px; letter-spacing: .075em; }
+    .muted { color: var(--muted); }
+    .serif { font-family: var(--serif); font-weight: 500; }
+    .skip { position: fixed; z-index: 100; top: 12px; left: 12px; padding: 12px 18px; background: #d9ddff; color: #111320; transform: translateY(-150%); }
+    .skip:focus { transform: translateY(0); }
+    .header { position: sticky; top: 0; z-index: 20; background: rgba(9,10,16,.88); backdrop-filter: blur(20px); border-bottom: 1px solid var(--line); }
+    .header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; }
+    .nav { display: flex; gap: 32px; align-items: center; }
+    .nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; color: var(--muted); transition: color .18s; }
+    .nav a:hover, .nav a[aria-current="location"] { color: var(--accent); }
+    .nav .nav-contact { color: var(--ink); gap: 12px; }
+    .menu-toggle { display: none; color: var(--ink); border: 1px solid var(--line); background: transparent; padding: 8px 14px; min-height: 44px; font-size: 13px; cursor: pointer; }
+    .hero { padding-top: 70px; }
+    .hero-topline { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-bottom: 35px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(290px, 1fr); gap: 72px; align-items: center; }
+    .identity { display: flex; align-items: center; flex-wrap: wrap; gap: 11px; margin-bottom: 22px; font-size: 15px; }
+    .identity strong { font-weight: 600; }
+    .identity .slash { color: #686e87; }
+    .hero h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(40px, 4.8vw, 66px); line-height: 1.4; letter-spacing: -.04em; }
+    .hero h1 em { color: var(--accent); font-style: normal; }
+    .hero-copy { max-width: 535px; margin-top: 26px; color: var(--muted); font-size: 15px; line-height: 1.95; }
+    .hero-actions { margin-top: 32px; display: flex; gap: 25px; align-items: center; flex-wrap: wrap; }
+    .button { display: inline-flex; justify-content: space-between; align-items: center; gap: 34px; padding: 12px 20px; min-height: 48px; background: var(--ink); border: 1px solid var(--ink); color: var(--paper); font-size: 13px; transition: background .18s, border-color .18s; }
+    .button:hover { background: var(--accent); border-color: var(--accent); }
+    .text-link { display: inline-flex; gap: 18px; align-items: center; min-height: 44px; font-size: 13px; border-bottom: 1px solid var(--line); transition: border-color .18s; }
+    .text-link:hover { border-color: var(--accent); }
+    .hero-foot { margin-top: 62px; display: flex; justify-content: space-between; align-items: center; gap: 24px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px 0; }
+    .practice-list { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; font-size: 12px; }
+    .practice-list .mono { color: var(--muted); margin-right: 8px; }
+    .practice-list .divide { width: 1px; height: 12px; background: var(--line); }
+    .scroll-cue { font-size: 18px; color: var(--accent); }
+    .section { padding-block: 90px; }
+    .section-heading { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: start; margin-bottom: 42px; }
+    .section-label { display: flex; gap: 16px; align-items: center; color: var(--muted); padding-top: 9px; font-size: 12px; }
+    .section-label .mono { color: var(--accent); }
+    .section-title { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 3vw, 40px); line-height: 1.55; letter-spacing: -.025em; }
+    .section-heading .intro { margin-top: 13px; max-width: 520px; font-size: 14px; color: var(--muted); }
+    .project { border-top: 1px solid var(--line); }
+    .project-meta { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; font: 10px/1.6 var(--mono); letter-spacing: .055em; color: var(--muted); }
+    .project-kind { color: var(--accent); }
+    .feature { display: grid; grid-template-columns: 1.05fr 1fr; padding-top: 32px; gap: 52px; }
+    .project h3 { font-size: 27px; font-weight: 500; letter-spacing: -.02em; line-height: 1.5; }
+    .project-lead { color: var(--muted); font-size: 14px; line-height: 1.9; margin-top: 15px; }
+    .role { font-size: 12px; color: var(--muted); margin-top: 20px; }
+    .role strong { font-weight: 500; color: var(--ink); margin-right: 12px; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 19px; }
+    .tag { border: 1px solid var(--line); padding: 3px 9px; font-size: 10px; line-height: 1.5; color: var(--muted); }
+    .diagram-caption { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #abb0d3; font-size: 11px; }
+    .diagram-caption .mono { font-size: 9px; }
+    .metric-row { display: grid; grid-template-columns: 1fr 1fr; margin-top: 27px; gap: 20px; }
+    .metric-value { display: flex; align-items: baseline; gap: 9px; font: 32px/1.2 Georgia, serif; letter-spacing: -.03em; }
+    .metric-value .before { color: #8f96ab; }
+    .metric-value .arrow { color: #8f96ab; font: 16px var(--sans); }
+    .metric-value .after { color: var(--accent); }
+    .metric-value small { font: 11px var(--sans); color: var(--muted); letter-spacing: 0; }
+    .metric-label { display: block; font-size: 11px; color: var(--muted); margin-top: 7px; }
+    .metric-scope { margin-top: 15px; font-size: 10px; line-height: 1.85; color: var(--muted); }
+    .case-details { margin-top: 23px; border-top: 1px solid var(--line); }
+    .case-details summary { display: flex; align-items: center; justify-content: space-between; list-style: none; cursor: pointer; min-height: 52px; gap: 20px; font-size: 12px; }
+    .case-details summary::-webkit-details-marker { display: none; }
+    .case-details summary::after { content: "+"; color: var(--accent); font: 23px/1 var(--sans); }
+    .case-details[open] summary::after { content: "−"; }
+    .case-details summary:hover { color: var(--accent); }
+    .case-details[open] summary { margin-bottom: 6px; }
+    .detail-body { padding-bottom: 22px; }
+    .detail-item { margin-top: 16px; }
+    .detail-item h4 { font-size: 12px; font-weight: 600; margin-bottom: 5px; }
+    .detail-item p { font-size: 12px; line-height: 1.95; color: var(--muted); }
+    .secondary-projects { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; margin-top: 56px; }
+    .secondary-projects .project { padding-top: 25px; display: flex; flex-direction: column; }
+    .secondary-projects h3 { font-size: 24px; }
+    .secondary-projects .project-lead { min-height: 80px; }
+    .secondary-projects .case-details { margin-top: auto; }
+    .small-visual { margin-top: 24px; margin-bottom: 24px; min-height: 147px; padding: 20px 23px; }
+    .agent-visual { background: var(--green-soft); border: 1px solid #293d4d; }
+    .agent-visual .diagram-caption { color: #a5c8d9; }
+    .agent-flow { display: flex; align-items: center; justify-content: space-between; gap: 9px; margin-top: 25px; font-size: 12px; }
+    .agent-flow .arrow { color: #7192ae; }
+    .agent-flow span:not(.arrow) { border-bottom: 1px solid #45697e; padding-bottom: 6px; }
+    .growth-visual { background: #1a1626; border: 1px solid #40344a; }
+    .growth-visual .diagram-caption { color: #c5b0cf; }
+    .growth-flow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 20px; font-size: 12px; }
+    .growth-flow span { text-align: center; }
+    .growth-flow i { font-style: normal; color: #b09dc6; font-size: 15px; }
+    .growth-return { height: 10px; width: calc(100% - 40px); border: 1px solid #594562; border-top: 0; margin: 12px auto 0; }
+    .secondary-result { display: flex; align-items: baseline; gap: 15px; flex-wrap: wrap; padding-bottom: 17px; }
+    .secondary-result .metric-value { font-size: 30px; }
+    .secondary-result p { font-size: 11px; color: var(--muted); }
+    .secondary-projects .metric-scope { margin: 0 0 20px; }
+    .method { background: var(--ink); color: var(--paper); padding: 74px 0 80px; }
+    .method .section-label { color: #a7abc0; }
+    .method .section-label .mono { color: #babaff; }
+    .method .section-heading { margin-bottom: 34px; }
+    .method .section-title { font-size: clamp(31px, 3.3vw, 44px); }
+    .method .section-title em { color: #babaff; font-style: normal; }
+    .method-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; border-top: 1px solid #303348; padding-top: 30px; }
+    .method-number { font: 11px var(--mono); color: #979eb9; }
+    .method-grid h3 { font-size: 18px; font-weight: 500; margin: 17px 0 10px; }
+    .method-grid p { font-size: 13px; color: #aeb3c8; line-height: 1.95; }
+    .method-tags { margin-top: 19px; color: #babaff; font: 10px/1.8 var(--mono); }
+    .contact { border-top: 1px solid var(--line); padding: 62px 0 52px; }
+    .copy-button { border: 0; background: none; color: var(--muted); padding: 0; cursor: pointer; }
+    .copy-button:hover { color: var(--accent); }
+    .copy-status { min-height: 22px; font-size: 11px; color: var(--accent); }
+    .footer { padding: 20px 0; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; font-size: 10px; color: var(--muted); }
+    .footer-inner .mono { font-size: 9px; }
+    .back-top { display: inline-flex; gap: 14px; align-items: center; min-height: 44px; }
+    @media (min-width: 1500px) { .hero { padding-top: 82px; } .hero-grid { gap: 100px; } }
+    @media (max-width: 1000px) {
+      .wrap { width: calc(100% - 64px); }
+      .hero-grid { grid-template-columns: minmax(0, 1.45fr) minmax(245px, 1fr); gap: 35px; }
+      .hero h1 { font-size: 45px; }
+      .hero-copy { font-size: 14px; }
+      .feature { gap: 32px; }
+      .secondary-projects { gap: 32px; }
+    }
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 96px; }
+      .wrap { width: calc(100% - 40px); }
+      .header-inner { min-height: 70px; flex-wrap: wrap; gap: 0 20px; padding-block: 10px; }
+      .nav { width: 100%; gap: 18px; border-top: 1px solid var(--line); padding-top: 7px; margin-top: 8px; justify-content: space-between; }
+      .nav a { font-size: 12px; }
+      .js .menu-toggle { display: inline-flex; align-items: center; gap: 12px; }
+      .js .nav { display: none; }
+      .js .nav.is-open { display: flex; }
+      .hero { padding-top: 36px; }
+      .hero-topline { padding-bottom: 29px; }
+      .hero-topline .mono { font-size: 9px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 42px; }
+      .identity { margin-bottom: 17px; font-size: 13px; }
+      .hero h1 { font-size: clamp(36px, 7.6vw, 54px); line-height: 1.42; }
+      .hero-copy { margin-top: 19px; max-width: 550px; font-size: 14px; }
+      .hero-actions { margin-top: 24px; }
+      .hero-foot { margin-top: 35px; padding: 18px 0; }
+      .practice-list { gap: 8px 16px; font-size: 10px; }
+      .practice-list .mono { flex-basis: 100%; font-size: 9px; }
+      .practice-list .divide { display: none; }
+      .section { padding-block: 58px; }
+      .section-heading { grid-template-columns: 1fr; gap: 17px; margin-bottom: 30px; }
+      .section-label { padding-top: 0; font-size: 11px; }
+      .section-title { font-size: 31px; }
+      .section-heading .intro { font-size: 13px; margin-top: 12px; }
+      .feature { grid-template-columns: 1fr; gap: 26px; padding-top: 23px; }
+      .project h3 { font-size: 25px; }
+      .project-meta { font-size: 9px; margin-bottom: 14px; }
+      .project-lead { font-size: 13px; }
+      .metric-row { margin-top: 23px; }
+      .metric-scope { font-size: 11px; }
+      .secondary-projects { grid-template-columns: 1fr; gap: 28px; margin-top: 35px; }
+      .secondary-projects .project-lead { min-height: 0; }
+      .secondary-projects h3 { font-size: 23px; }
+      .small-visual { min-height: 143px; margin-top: 20px; }
+      .secondary-projects .metric-scope { margin-bottom: 18px; }
+      .method { padding-block: 52px; }
+      .method .section-heading { margin-bottom: 27px; }
+      .method .section-title { font-size: 32px; }
+      .method-grid { grid-template-columns: 1fr; gap: 26px; padding-top: 25px; }
+      .method-step { display: grid; grid-template-columns: 30px 1fr; column-gap: 13px; }
+      .method-number { grid-row: 1 / 4; padding-top: 6px; }
+      .method-grid h3 { margin: 0 0 9px; font-size: 17px; }
+      .method-tags { margin-top: 11px; }
+      .contact { padding: 44px 0 36px; }
+      .footer { padding-block: 13px; }
+      .footer-inner { flex-wrap: wrap; gap: 0 16px; font-size: 9px; }
+      .footer-inner > .mono { display: none; }
+    }
+    @media (max-width: 360px) {
+      .wrap { width: calc(100% - 32px); }
+      .hero h1 { font-size: 32px; }
+      .hero-topline { gap: 10px; }
+      .small-visual { padding-inline: 17px; }
+      .agent-flow { font-size: 11px; gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+    /* Prism visual system: a luminous hero, quiet glass surfaces below. */
+    [hidden] { display: none !important; }
+    .header { border-bottom-color: rgba(112,122,164,.16); }
+    .hero { padding-top: 30px; }
+    .hero-topline { padding-bottom: 0; }
+    .hero-grid { grid-template-columns: 1.12fr 1fr; gap: 12px; min-height: 590px; }
+    .hero h1 { font-size: clamp(40px, 4.45vw, 63px); line-height: 1.5; font-weight: 450; letter-spacing: -.055em; }
+    .hero h1 em { color: #bfc4ff; }
+    .hero-copy { max-width: 500px; font-size: 14px; }
+    .identity { font-size: 14px; }
+    .hero-foot { margin-top: 0; border-top-color: #292d3d; border-bottom-color: #292d3d; }
+    .button { background: #d9ddff; border-color: #d9ddff; color: #151525; border-radius: 4px; }
+    .button:hover { background: #bfc8ff; border-color: #bfc8ff; box-shadow: 0 0 24px #9d9bff20; }
+    .text-link { border-bottom-color: #4b526d; }
+    .prism-stage { position: relative; height: 600px; min-width: 0; }
+    .prism-art { position: absolute; inset: 0 -35px; pointer-events: none; mask-image: radial-gradient(ellipse at 50% 48%, black 44%, transparent 73%); }
+    #prism-canvas, .prism-fallback { width: 100%; height: 100%; position: absolute; inset: 0; display: block; }
+    #prism-canvas { opacity: 0; transition: opacity .35s ease; }
+    .prism-ready #prism-canvas { opacity: 1; }
+    .prism-ready .prism-fallback { visibility: hidden; }
+    .prism-label { position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%); white-space: nowrap; color: #878ca7; font-size: 9px; letter-spacing: .16em; }
+    .motion-toggle { position: absolute; bottom: 29px; right: -20px; display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 6px 9px; border: 1px solid #33394f; border-radius: 3px; color: #aeb5d2; background: #0f1220; font-size: 10px; cursor: pointer; }
+    .motion-toggle:hover { border-color: #8187b5; color: #e0e4ff; }
+    .section-title, .contact-title { font-weight: 450; letter-spacing: -.04em; }
+    .project h3 { font-weight: 450; }
+    .project-meta, .section-label .mono { color: #b5bcec; }
+    .agent-visual { background: radial-gradient(ellipse at 15% 100%, #2862782b, transparent 80%), #10151f; }
+    .growth-visual { background: radial-gradient(ellipse at 70% 100%, #7147802b, transparent 80%), #15121f; }
+    .small-visual { border-radius: 7px; }
+    .metric-value { font-family: var(--sans); font-weight: 350; }
+    .tag { border-radius: 3px; background: #ffffff03; }
+    .method { color: var(--ink); position: relative; background: radial-gradient(ellipse at 80% 110%, #40375822, transparent 65%), #0f111b; border-block: 1px solid #292c3e; }
+    .method .section-title { font-weight: 450; }
+    .method-grid { border-color: #34374b; }
+    .contact { position: relative; }
+    .contact::before { content: ""; position: absolute; width: 60%; height: 160px; right: 0; bottom: 10px; background: radial-gradient(ellipse, #56539914, transparent 70%); pointer-events: none; z-index: -1; }
+    .footer-inner { color: #8e95ad; }
+    @media (max-width: 1000px) {
+      .hero-grid { grid-template-columns: 1.2fr 1fr; min-height: 530px; gap: 0; }
+      .hero h1 { font-size: 45px; }
+      .prism-stage { height: 530px; }
+      .prism-art { inset: 0 -28px; }
+      .motion-toggle { right: 0; bottom: 62px; }
+    }
+    @media (max-width: 760px) {
+      .hero { padding-top: 28px; }
+      .hero-topline { padding-bottom: 30px; }
+      .hero-grid { grid-template-columns: 1fr; min-height: 0; gap: 0; }
+      .hero h1 { font-size: clamp(35px, 8.7vw, 54px); line-height: 1.45; }
+      .hero-copy { font-size: 13px; }
+      .hero-copy br { display: none; }
+      .hero-actions { margin-top: 22px; }
+      .prism-stage { height: 320px; margin-top: 12px; }
+      .prism-art { inset: -35px -10px -20px; }
+      .prism-label { bottom: 16px; left: 0; transform: none; font-size: 8px; }
+      .motion-toggle { bottom: 6px; right: 0; }
+      .hero-foot { margin-top: 0; }
+      .hero-foot .practice-list { column-gap: 12px; }
+      .identity { font-size: 12px; }
+      .section-title { font-size: 29px; line-height: 1.6; }
+    }
+    @media (max-width: 360px) {
+      .hero h1 { font-size: 31px; }
+      .hero-topline .mono { font-size: 8px; }
+      .prism-stage { height: 280px; }
+    }
+
+
+    /* GlassSurface: RGB backdrop refraction, with a readable frosted fallback. */
+    .glass-control {
+      --glass-tint: rgba(213, 224, 255, .075);
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border: 1px solid rgba(226, 232, 255, .22);
+      border-radius: 50px;
+      background: var(--glass-tint);
+      color: #eef1ff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(200,208,255,.07), 0 5px 18px rgba(0,0,0,.14);
+      text-shadow: 0 1px 6px rgba(0,0,0,.3);
+      transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+    }
+    .glass-control::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(128deg, rgba(255,255,255,.12), rgba(202,215,255,.025) 48%, rgba(194,180,242,.055));
+      -webkit-backdrop-filter: blur(12px) saturate(1.5) brightness(1.12);
+      backdrop-filter: blur(12px) saturate(1.5) brightness(1.12);
+    }
+    .glass-control.glass-svg { -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); }
+    .glass-control.glass-svg::before {
+      /* Keep stronger refraction on the lens rim, clear of the label. */
+      padding: 3px;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      -webkit-backdrop-filter: var(--glass-filter) saturate(1.15);
+      backdrop-filter: var(--glass-filter) saturate(1.15);
+    }
+    .glass-control:hover {
+      background: rgba(222,230,255,.14);
+      border-color: rgba(237,242,255,.43);
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(188,205,255,.14), 0 6px 24px rgba(139,153,255,.09);
+    }
+    .glass-control:active { background: rgba(195,210,255,.19); box-shadow: inset 0 2px 8px rgba(0,0,0,.16); }
+    .glass-control:focus-visible { outline: 2px solid #d0dcff; outline-offset: 4px; }
+    .glass-primary { --glass-tint: rgba(211,224,255,.17); border-color: rgba(236,242,255,.36); }
+    .button.glass-control { min-height: 52px; padding: 13px 24px; }
+    .text-link.glass-control { min-height: 50px; padding: 11px 21px; }
+    .nav .nav-contact.glass-control { color: #eef1ff; min-height: 42px; padding: 7px 18px; }
+    .menu-toggle.glass-control { padding: 8px 16px; }
+    .motion-toggle.glass-control { position: absolute; min-height: 40px; padding: 8px 13px; }
+    .copy-button.glass-control { padding: 8px 15px; color: #e2e8ff; }
+    .case-details { padding-top: 17px; }
+    .case-details summary.glass-control { padding: 12px 19px; min-height: 48px; font-size: 12px; }
+    .case-details[open] summary.glass-control { border-color: rgba(211,219,255,.36); background: rgba(173,188,235,.11); }
+    .case-details summary.glass-control::after { color: #d4dcff; }
+    .glass-filter-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+    @supports not ((backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))) {
+      .glass-control { background: #202431; }
+      .glass-primary { background: #32384c; }
+      .glass-control:hover { background: #394059; }
+    }
+    @media (max-width: 760px) {
+      .hero-actions { gap: 12px; }
+      .button.glass-control { gap: 24px; padding-inline: 19px; }
+      .text-link.glass-control { gap: 14px; padding-inline: 17px; }
+      .nav .nav-contact.glass-control { padding: 6px 12px; min-height: 40px; gap: 7px; }
+      .copy-button.glass-control { margin-top: 5px; }
+    }
+    @media (max-width: 360px) {
+      .button.glass-control { gap: 15px; padding-inline: 15px; }
+      .text-link.glass-control { gap: 10px; padding-inline: 14px; }
+      .nav { gap: 10px; }
+      .nav .nav-contact.glass-control { padding-inline: 10px; gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .glass-control { transition: none; } }
+  </style>
+  <link rel="stylesheet" href="interactions.css">
+</head>
+<body>
+  <div class="site-background" aria-hidden="true" data-state="fallback">
+    <svg class="waves-fallback" viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="waves-color" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5227ff"/><stop offset=".62" stop-color="#ff9ffc"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+      <path d="M-140 780C280 480 610 1020 1050 580S1590 500 1660 770V1100H-140Z" fill="url(#waves-color)" opacity=".42"/>
+      <path d="M-140 830C280 530 590 1030 1050 625S1590 550 1660 820" stroke="#ffb9fa" stroke-width="2" fill="none" opacity=".48"/>
+      <path d="M-100 945C290 740 510 1100 1130 790S1530 780 1580 970V1100H-100Z" fill="url(#waves-color)" opacity=".23"/>
+    </svg>
+    <canvas id="waves-canvas"></canvas>
+  </div>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" aria-label="Jyn，返回首页"><span class="brand-logo" aria-hidden="true">Jyn</span></a>
+      <button class="menu-toggle glass-control" type="button" aria-controls="primary-nav" aria-expanded="false">导航 <span aria-hidden="true">＋</span></button>
+      <nav class="nav" id="primary-nav" aria-label="主导航">
+        <a href="#projects">项目实践</a>
+        <a href="#github">GitHub</a>
+        <a href="#approach">工作方法</a>
+        <a class="nav-contact glass-control" href="mailto:yzz93139@gmail.com">联系我 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <nav class="line-sidebar" aria-label="章节导航"><p class="sidebar-caption">EXPLORE / JYN</p><ol>
+    <li><a href="#home"><span class="line-marker" aria-hidden="true"></span><span class="line-label"><span class="line-index" aria-hidden="true">00</span>Home</span></a></li>
+    <li><a href="#projects"><span class="line-marker" aria-hidden="true"></span><span class="line-label"><span class="line-index" aria-hidden="true">01</span>Projects</span></a></li>
+    <li><a href="#github"><span class="line-marker" aria-hidden="true"></span><span class="line-label"><span class="line-index" aria-hidden="true">02</span>GitHub</span></a></li>
+    <li><a href="#approach"><span class="line-marker" aria-hidden="true"></span><span class="line-label"><span class="line-index" aria-hidden="true">03</span>Approach</span></a></li>
+    <li><a href="#contact"><span class="line-marker" aria-hidden="true"></span><span class="line-label"><span class="line-index" aria-hidden="true">04</span>Contact</span></a></li>
+  </ol></nav>
+  <main id="main">
+    <section class="hero wrap" id="home" aria-labelledby="hero-title">
+      <div class="hero-topline">
+        <span class="mono muted">WEN YAOZHEN / PORTFOLIO 2026</span>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <p class="identity"><strong>温曜榛</strong><span class="slash" aria-hidden="true">/</span><span>AI 产品经理 · Agent / AIGC</span></p>
+          <h1 id="hero-title">把 AI 能力，<br>变成<em>可用的产品。</em></h1>
+          <div class="hero-copy"><p>从内容制作到 AI 产品设计，让创作经验成为产品判断。</p><p>聚焦多 Agent 编排、多模态评测与业务知识复用，<br>把复杂的内容生产，变成可审核、可恢复、可交付的工作流。</p></div>
+          <div class="hero-actions">
+            <a class="button glass-control glass-primary" href="#projects">查看项目实践 <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="prism-stage">
+          <div class="prism-art" aria-hidden="true">
+            <svg class="prism-fallback" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="prism-spectrum" x1="130" y1="200" x2="470" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#9f7bff"/><stop offset=".48" stop-color="#a4f7ff"/><stop offset="1" stop-color="#ffb6ef"/></linearGradient><filter id="prism-blur"><feGaussianBlur stdDeviation="16"/></filter></defs>
+              <path d="M300 115L105 435L470 398L300 115Z M300 115L319 487L105 435 M319 487L470 398" stroke="url(#prism-spectrum)" stroke-width="15" opacity=".35" filter="url(#prism-blur)"/>
+              <path d="M300 115L105 435L470 398L300 115Z M300 115L319 487L105 435 M319 487L470 398" stroke="url(#prism-spectrum)" stroke-width="1.5" opacity=".8"/>
+              <path d="M300 115L105 435L319 487L300 115Z" fill="url(#prism-spectrum)" opacity=".1"/>
+            </svg>
+            <canvas id="prism-canvas"></canvas>
+          </div>
+          <div class="profile-shell">
+            <a class="profile-card" href="https://github.com/w93139" target="_blank" rel="noopener noreferrer" aria-label="Jyn · Wen，访问 GitHub 主页">
+              <div class="profile-top" aria-hidden="true"><span>PROFILE / 01</span><span class="profile-dot"></span></div>
+              <div class="profile-photo-placeholder" aria-hidden="true"><span class="profile-monogram">Jyn</span></div>
+              <div class="profile-nameplate"><span class="profile-signature">JYN · WEN</span><span class="profile-role">AI·PM</span></div>
+            </a>
+          </div>
+          <span class="prism-label mono">IDEAS INTO REALITY</span>
+          <button class="motion-toggle glass-control" type="button" hidden><span class="motion-text">暂停动画</span> <span class="motion-icon" aria-hidden="true">Ⅱ</span></button>
+        </div>
+      </div>
+      <div class="hero-foot">
+        <div class="practice-list"><span class="mono">CORE PRACTICE</span><span>Multi-Agent 工作流</span><span class="divide" aria-hidden="true"></span><span>模型评测与路由</span><span class="divide" aria-hidden="true"></span><span>RAG · Vibe Coding</span></div>
+        <a class="scroll-cue" href="#projects" aria-label="向下查看项目">↓</a>
+      </div>
+    </section>
+
+    <section class="section wrap" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <p class="section-label"><span class="mono">01 /</span> 重点项目</p>
+        <div><h2 class="section-title" id="projects-title">让创作更可控，<br>让交付有据可循。</h2><div class="intro project-intro"><p>影像创作、内部协作、营销视频，三个真实业务场景。</p><p>从需求与流程设计，到模型评测、质量验证和交付验收。</p></div></div>
+      </div>
+      <nav class="project-select" aria-label="选择项目">
+        <span class="project-select-title">SELECTED WORK / 2025 — 2026</span>
+        <a class="glass-icon" href="#project-mujian"><span class="glass-icon-object" aria-hidden="true"><span class="glass-icon-back"></span><span class="glass-icon-front"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 8 6 4-6 4ZM3 8h4M3 16h4m10-8h4m-4 8h4"/></svg></span></span><span>幕间 · 影像创作</span></a>
+        <a class="glass-icon" href="#project-platform"><span class="glass-icon-object" aria-hidden="true"><span class="glass-icon-back"></span><span class="glass-icon-front"><svg viewBox="0 0 24 24"><path d="M13 3H5v18h14V10m-5-7v6h6M8 13h7m-7 4h5"/></svg></span></span><span>AI 产品中台</span></a>
+        <a class="glass-icon" href="#project-xiangxu"><span class="glass-icon-object" aria-hidden="true"><span class="glass-icon-back"></span><span class="glass-icon-front"><svg viewBox="0 0 24 24"><path d="M4 4v16h17M8 16v-4m5 4V9m5 7V6"/></svg></span></span><span>象序 · 营销视频</span></a>
+      </nav>
+      <article class="project feature" id="project-mujian">
+        <div>
+          <div class="project-meta"><span class="project-kind">01 / MULTI-AGENT FILMMAKING</span><span>2025.06 — 2026.07</span></div>
+          <h3>幕间 · AI 影像创作工作台</h3>
+          <p class="project-lead">从文字剧本到叙事影像，难点在于角色与场景一致性、镜头衔接，以及失败后的返工成本。我主导六阶段创作流程设计，让生成、审核与修改逐步推进，让已确认的资产能够复用。</p>
+          <p class="role"><strong>我的角色</strong>产品流程与交互设计 · 编排规则 · 模型评测 · 协同研发与验收</p>
+          <div class="tag-list"><span class="tag">Multi-Agent</span><span class="tag">Harness 运行控制</span><span class="tag">VLM 辅助评估</span><span class="tag">Human-in-the-loop</span></div>
+          <details class="case-details">
+            <summary class="glass-control">查看关键产品决策</summary>
+            <div class="detail-body">
+              <div class="detail-item"><h4>把长链路拆成可确认的阶段</h4><p>定义各阶段的输入输出、资产约束与交接规则；围绕中间产物设计素材上传、人工编辑、历史版本选择和局部重生成，支持已确认产物进入后续阶段，最终按集拼接导出。</p></div>
+              <div class="detail-item"><h4>让失败停留在局部</h4><p>明确 Agent 的职责与上下文传递规则，协同研发通过 Harness 连接自动执行和人工审核。保存会话、任务状态与产物，支持中断恢复和局部失败重试，保留可用资产，缩小返工范围。</p></div>
+              <div class="detail-item"><h4>按业务任务评测与配置模型</h4><p>比较文本、视觉理解、图像和视频模型的剧情理解、结构化输出、角色与场景一致性、镜头连续性。结合人工标注、Bad Case、生成耗时和调用成本，为不同阶段及首帧、首尾帧、参考素材等生成模式配置模型。</p></div>
+              <div class="detail-item"><h4>把内容经验转化为校验规则</h4><p>检查剧本结构、动作台词完整性、片段时长和站位连续性；引入 VLM 辅助评估角色、场景与参考图，结合提示词优化、有限重试和关键阶段人工审核，在后续生成前修正问题。</p></div>
+            </div>
+          </details>
+        </div>
+        <div class="project-outcomes">
+          <div class="project-result-heading"><span class="mono">QUALITY / RECOVERY / DELIVERY</span><h4>验证生成质量，<br>也控制失败的代价。</h4></div>
+          <div class="metric-row">
+            <div><p class="metric-value"><span class="after">80%</span></p><span class="metric-label">跨镜头角色一致性</span><p class="metric-scope">核心测试集：初期不到 40% → 80%</p></div>
+            <div><p class="metric-value"><small>近</small><span class="after">65%</span><small>↓</small></p><span class="metric-label">失败任务的算力损耗与人工返工时间</span><p class="metric-scope">两项指标均降低近 65%，按单次失败任务计</p></div>
+            <div><p class="metric-value"><small>约</small><span class="after">20</span><small>家</small></p><span class="metric-label">客户打样内测验收</span></div>
+            <div><p class="metric-value"><span class="after">40%</span><small>↑</small></p><span class="metric-label">场景关联准确度相对提升</span></div>
+          </div>
+          <p class="metric-scope outcome-note">项目阶段：完成多轮核心版本迭代，跑通六阶段工作流，以内部创作任务及原有客户打样验证流程与质量。</p>
+        </div>
+        <figure class="agent-architecture" aria-labelledby="mujian-flow-title">
+          <figcaption class="architecture-heading"><div><span class="mono">SIX STAGES / HUMAN-IN-THE-LOOP</span><h4 id="mujian-flow-title">从剧本到成片，六阶段可控工作流</h4></div><span class="architecture-source">流程与产物交接设计</span></figcaption>
+          <ol class="architecture-pipeline" aria-label="影像创作的六个阶段">
+            <li class="architecture-node"><span class="architecture-number">01 / SCRIPT</span><strong>剧本</strong><p>理解剧情结构<br>检查动作与台词</p><span class="architecture-tech">结构化输入</span></li>
+            <li class="architecture-node"><span class="architecture-number">02 / ASSETS</span><strong>角色与场景</strong><p>明确人物与场景设定<br>约束上下游资产</p><span class="architecture-tech">设定与资产约束</span></li>
+            <li class="architecture-node"><span class="architecture-number">03 / STORYBOARD</span><strong>分镜</strong><p>组织镜头信息<br>检查时长与连续性</p><span class="architecture-tech">镜头级校验</span></li>
+            <li class="architecture-node architecture-model"><span class="architecture-number">04 / REFERENCE</span><strong>参考图</strong><p>生成视觉参考<br>评估角色与场景</p><span class="architecture-tech">VLM 辅助评估</span></li>
+            <li class="architecture-node architecture-model"><span class="architecture-number">05 / VIDEO</span><strong>视频片段</strong><p>按生成模式配置模型<br>检查片段可用性</p><span class="architecture-tech">分阶段模型配置</span></li>
+            <li class="architecture-node"><span class="architecture-number">06 / EDIT</span><strong>后期成片</strong><p>按集拼接与导出<br>对齐客户验收标准</p><span class="architecture-tech">成片验收</span></li>
+          </ol>
+          <div class="architecture-ledger"><div><span aria-hidden="true">↳</span><strong>Harness 运行控制</strong><span>贯穿进度反馈、任务与产物保存、中断恢复</span></div><p>阶段审核 <span aria-hidden="true">→</span> 局部修改 <span aria-hidden="true">→</span> 继续生成</p></div>
+          <p class="architecture-note">关键阶段保留人工审核，结合有限重试和局部重生成，让创作者能够检查、修改与确认中间产物。</p>
+        </figure>
+      </article>
+      <div class="secondary-projects">
+        <article class="project" id="project-platform">
+          <div class="project-meta"><span class="project-kind">02 / INTERNAL AI WORKSPACE</span><span>2025.06 — 2026.07</span></div>
+          <h3>AI 产品中台</h3>
+          <p class="project-lead">面向产研与内容团队，将分散的需求与历史资料连接起来。通过 Vibe Coding 搭建内部工具，串联需求整理、业务知识检索、PRD 生成、人工审核和文档交付。</p>
+          <p class="role"><strong>我的角色</strong>需求与工作流设计 · MVP 搭建 · RAG 配置 · 功能验证</p>
+          <div class="tag-list"><span class="tag">Vibe Coding</span><span class="tag">RAG</span><span class="tag">结构化输出</span><span class="tag">状态机</span></div>
+          <figure class="small-visual agent-visual" aria-label="内部协作流程：需求整理、知识检索、PRD生成、人工审核。">
+            <figcaption class="diagram-caption"><span>让业务知识进入日常协作</span><span class="mono">CONTEXT → PRD</span></figcaption>
+            <div class="agent-flow" aria-hidden="true"><span>需求</span><span class="arrow">→</span><span>检索</span><span class="arrow">→</span><span>PRD</span><span class="arrow">→</span><span>审核</span></div>
+          </figure>
+          <div class="secondary-result"><p class="metric-value"><small>近</small><span class="after">70%</span><small>↓</small></p><p>PRD 草稿输出、需求结构化整理的人均处理耗时</p></div>
+          <div class="compact-results"><p><strong>一周 → 4 天以内</strong><span>单个工具的 MVP 最小可用验证阶段</span></p><p><strong>80%</strong><span>核心产研与运营团队使用覆盖率</span></p></div>
+          <details class="case-details">
+            <summary class="glass-control">查看知识复用与审核设计</summary>
+            <div class="detail-body">
+              <div class="detail-item"><h4>把非标准描述变成可评审需求</h4><p>设计结构化需求模型，明确业务目标、场景、功能约束、验收标准和待确认项；结合规则校验与模型辅助评审，检查需求遗漏、文档矛盾及验收条件。</p></div>
+              <div class="detail-item"><h4>让生成结果有业务上下文</h4><p>整理剧本、文案、客服与营销知识，设计文档分段、向量检索、资料更新和来源追溯流程。定义节点的输入输出和交接规则，以状态机管理人工确认、审核返工、失败重试与任务恢复。</p></div>
+              <div class="detail-item"><h4>用真实需求验证提效</h4><p>比较不同模型与流程配置下的需求完整性、引用准确性、人工修改耗时和任务完成情况，依据问题样例与团队反馈调整模板、检索策略和工作流。</p></div>
+            </div>
+          </details>
+        </article>
+        <article class="project" id="project-xiangxu">
+          <div class="project-meta"><span class="project-kind">03 / MARKETING VIDEO AUTOMATION</span><span>2025.04 — 2025.12</span></div>
+          <h3>象序 · AI 营销视频生成工具</h3>
+          <p class="project-lead">把商家的主题、商品卖点和素材，转化为可批量交付的营销短视频。沉淀营销模板，协同研发打通文案、素材、配音、字幕、音乐合成及导出，减少重复制作。</p>
+          <p class="role"><strong>我的角色</strong>输入标准与模板设计 · 模型评测 · 研发协作 · 批量验收</p>
+          <div class="tag-list"><span class="tag">TTS 配音</span><span class="tag">Whisper 异常转写</span><span class="tag">素材检索匹配</span><span class="tag">批量视频合成</span></div>
+          <figure class="small-visual growth-visual" aria-label="营销视频流程：文案生成、素材匹配、配音字幕、合成导出。">
+            <figcaption class="diagram-caption"><span>从商品卖点到批量成片</span><span class="mono">BRIEF → VIDEO</span></figcaption>
+            <div class="growth-flow" aria-hidden="true"><span>文案</span><i>→</i><span>素材</span><i>→</i><span>配音字幕</span><i>→</i><span>合成</span></div>
+          </figure>
+          <div class="secondary-result"><p class="metric-value"><span class="after">200+</span><small>条</small></p><p>累计支撑并交付达标成片</p></div>
+          <div class="compact-results"><p><strong>3–5 分钟</strong><span>单条视频从文本到导出的自动化处理耗时</span></p><p><strong>50 条 / 月</strong><span>单客户峰值商业视频交付量</span></p></div>
+          <details class="case-details">
+            <summary class="glass-control">查看批量交付的关键处理</summary>
+            <div class="detail-body">
+              <div class="detail-item"><h4>先定义输入与验收标准</h4><p>梳理主题、商品卖点、素材条件和交付规格，明确文案、画面、配音与字幕的对应关系；同任务对比文案与 TTS 模型的卖点准确性、表达自然度、生成耗时和调用成本。</p></div>
+              <div class="detail-item"><h4>处理素材时长与音画同步</h4><p>定义片段裁剪、拼接与循环补齐规则；协同研发基于 TTS 时间戳生成字幕，在异常情况下结合 Whisper 转写与原文校正，验证字幕和配音的同步效果。</p></div>
+              <div class="detail-item"><h4>以批量测试推动迭代</h4><p>明确素材检索、配音字幕、背景音乐和合成导出的输入输出与异常处理要求，组织样片抽检和批量验证，跟踪失败原因并推动修复。</p></div>
+            </div>
+          </details>
+        </article>
+      </div>
+      <p class="repo-source-note">项目成果依据本人简历整理，分别对应核心测试、内部使用及客户交付场景。</p>
+    </section>
+
+    <section class="section wrap github-section" id="github" aria-labelledby="github-title">
+      <div class="section-heading">
+        <p class="section-label"><span class="mono">02 /</span> GitHub</p>
+        <div><h2 class="section-title" id="github-title">想法往前一步，<br>留下可以查看的实现。</h2><p class="intro">工作项目之外的个人产品与工具实践。<br>从剧本互动到个人工作流，用可查看的实现记录探索与迭代。</p><a class="github-intro-link glass-control" href="https://github.com/w93139" target="_blank" rel="noopener noreferrer">GitHub 主页 / w93139 <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="repo-list">
+        <article class="repo-row"><span class="repo-number" aria-hidden="true">01</span><div><h3 class="repo-heading"><a href="https://github.com/w93139/AI-Script-Game" target="_blank" rel="noopener noreferrer">AI-Script-Game<span aria-hidden="true">↗</span></a></h3><p class="repo-summary">基于开源底座迭代的单人 AI 剧本杀，以规则引擎管理游戏阶段与证据权限，让多角色互动遵循明确的边界。</p><div class="repo-tags"><span>Python / TypeScript</span><span>AI 互动产品</span></div></div><div class="repo-stage"><strong>本机单人 Demo</strong><p>聚焦可运行的单人流程，尚未正式上线。基于 Jubensha AI 底座，并参考 AI Jubensha 的角色与玩法设计。</p></div></article>
+        <article class="repo-row"><span class="repo-number" aria-hidden="true">02</span><div><h3 class="repo-heading"><a href="https://github.com/w93139/juben-workbench" target="_blank" rel="noopener noreferrer">juben-workbench<span aria-hidden="true">↗</span></a></h3><p class="repo-summary">将材料准备、拆解与作者大纲、创作蓝图、策划交接包组织进本地工作台，为辅助创作提供可追踪的结构。</p><div class="repo-tags"><span>TypeScript</span><span>创作工作台</span></div></div><div class="repo-stage"><strong>本机策划工作台</strong><p>支持 OCR、前段模型调用、人工编辑、来源定位及 Markdown / JSON 策划包导出；不执行正文改写或自动交叉审查。</p></div></article>
+        <article class="repo-row"><span class="repo-number" aria-hidden="true">03</span><div><h3 class="repo-heading"><a href="https://github.com/w93139/token-usage-monitor" target="_blank" rel="noopener noreferrer">Token 监测<span aria-hidden="true">↗</span></a></h3><p class="repo-summary">集中查看任务 Token、API 用量与额度窗口的 macOS 菜单栏应用，把分散的使用记录变成随手可见的信息。</p><div class="repo-tags"><span>Swift / Python</span><span>本地优先工具</span></div></div><div class="repo-stage"><strong>已发布 v1.7.1</strong><p>提供原生菜单栏界面与本地用量查看；公开仓库包含源码、安装说明和可下载版本。</p></div></article>
+        <article class="repo-row"><span class="repo-number" aria-hidden="true">04</span><div><h3 class="repo-heading"><a href="https://github.com/w93139/github-radar" target="_blank" rel="noopener noreferrer">GitHub Radar<span aria-hidden="true">↗</span></a></h3><p class="repo-summary">整合公开项目发现、条件筛选与本地增长快照的插件和桌面仪表盘，为持续跟踪技术项目建立一套工作流。</p><div class="repo-tags"><span>Python / Swift</span><span>信息发现工具</span></div></div><div class="repo-stage"><strong>已发布 v0.5.0</strong><p>支持按时间、语言与主题筛选；增长趋势来自本地快照，随积累逐步形成观察记录。</p></div></article>
+      </div>
+      <p class="repo-source-note">内容依据公开仓库与发布记录整理于 2026.10.07，当前进展以各仓库说明为准。</p>
+    </section>
+
+    <section class="method" id="approach" aria-labelledby="approach-title">
+      <div class="wrap">
+        <div class="section-heading"><p class="section-label"><span class="mono">03 /</span> 工作方法</p><h2 class="section-title" id="approach-title">先让它可用，<br>再验证它<em>值得用。</em></h2></div>
+        <div class="method-grid">
+          <div class="method-step"><span class="method-number">01</span><h3>把业务问题定义清楚</h3><p>从内容团队、商家与产研的具体任务出发，明确使用场景、功能边界和验收标准，再决定 MVP 的优先级。</p><div class="method-tags">需求分析 / 产品规划 / PRD</div></div>
+          <div class="method-step"><span class="method-number">02</span><h3>让方案尽早运行起来</h3><p>拆解 Agent 分工、工具能力与上下文传递。用 AI 编程推进可运行原型，在实际使用中发现流程与体验问题。</p><div class="method-tags">Agent / RAG / Vibe Coding</div></div>
+          <div class="method-step"><span class="method-number">03</span><h3>用可复测的反馈改进</h3><p>分类问题案例，结合自动检查和人工复核验证质量；在相同条件下看响应与成本，决定下一轮改什么。</p><div class="method-tags">Eval / 人工复核 / 迭代决策</div></div>
+        </div>
+        <div class="capability-grid" aria-label="技术与业务实践">
+          <div><h3>Agent 编排与模型评测</h3><p>状态机、Harness、人工审核与任务恢复；按任务配置模型，以业务样例、人工标注和 Bad Case 推动质量迭代。</p><span>Multi-Agent / Harness / VLM / Eval</span></div>
+          <div><h3>业务知识与工具落地</h3><p>结合飞书沉淀业务知识与 Prompt 库，设计检索、上下文调用和结果校验；基于 Dify 搭建企业微信及 H5 场景的智能客服问答应用。</p><span>RAG / 飞书 / Dify / Skill</span></div>
+          <div><h3>GEO 策略与流程复用</h3><p>把品牌诊断、商业意图关键词、资料调研、内容改写、平台适配与检验反馈封装为半自动化 Skill。在固定问题集、统一测试条件下，目标品牌推荐率相对提升 20%。</p><span>品牌诊断 / 内容适配 / 对比评测</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact contact-compact wrap" id="contact" aria-labelledby="contact-title">
+      <div class="contact-caption"><span class="mono">04 / CONTACT</span><h2 id="contact-title">联系信息</h2></div>
+      <div class="contact-directory">
+        <div class="contact-email-row"><a class="directory-email" href="mailto:yzz93139@gmail.com">yzz93139@gmail.com <span aria-hidden="true">↗</span></a><button class="copy-button glass-control" type="button" hidden>复制邮箱 <span aria-hidden="true">＋</span></button></div>
+        <div class="directory-links"><a href="tel:+8618515493319"><span class="directory-label">电话</span>185 1549 3319<span aria-hidden="true">↗</span></a><a href="https://github.com/w93139" target="_blank" rel="noopener noreferrer"><span class="directory-label">GitHub 主页</span>w93139<span aria-hidden="true">↗</span></a></div>
+        <p class="copy-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><span>© 2026 温曜榛 · Wen Yaozhen</span><span class="mono">THOUGHTFUL PRODUCTS, GROUNDED IN PRACTICE.</span><a class="back-top" href="#home">回到顶部 <span aria-hidden="true">↑</span></a></div></footer>
+  <script src="effects.js" defer></script>
+  <script src="waves.js" defer></script>
+  <script src="prism.js" defer></script>
+  <script src="glass.js" defer></script>
+  <script src="interactions.js" defer></script>
+  <script>
+    (() => {
+      const menu = document.querySelector('.menu-toggle');
+      const nav = document.querySelector('#primary-nav');
+      const setMenu = (open) => {
+        menu.setAttribute('aria-expanded', String(open));
+        menu.querySelector('span').textContent = open ? '−' : '＋';
+        nav.classList.toggle('is-open', open);
+      };
+      menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+      nav.addEventListener('click', (event) => {
+        if (event.target.closest('a')) setMenu(false);
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          setMenu(false);
+          menu.focus();
+        }
+      });
+      const mobile = window.matchMedia('(max-width: 760px)');
+      mobile.addEventListener('change', () => setMenu(false));
+      document.documentElement.classList.add('js');
+
+      const copyButton = document.querySelector('.copy-button');
+      const status = document.querySelector('.copy-status');
+      if (navigator.clipboard && window.isSecureContext) {
+        copyButton.hidden = false;
+        copyButton.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText('yunruluo036@gmail.com');
+            status.textContent = '邮箱已复制。';
+          } catch {
+            status.textContent = '未能自动复制，请选中上方邮箱手动复制。';
+          }
+        });
+      }
+
+    })();
+  </script>
+</body>
+</html>
